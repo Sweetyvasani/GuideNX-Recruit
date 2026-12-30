@@ -69,11 +69,11 @@ content="https://recruit.guidenx.com/assets/GuideNX-Social-Banner.jpg">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="GuideNX Recruit">
 <link rel="manifest" href="../site.webmanifest">
-  <meta name="theme-color" content="#0B1F3A">
+  <meta name="theme-color" content="#072a30">
   
 
     <!-- ✅ Load Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -161,63 +161,57 @@ content="https://recruit.guidenx.com/assets/GuideNX-Social-Banner.jpg">
 }
 </script>
   
- </head>
+   <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/hiring-solutions-theme.css" />
+</head>
 <body class="page-contract">
   
 <!-- Header -->
-<header>
-  <a href="../index.html" class="brand">
+<div id="gnx-progress"></div>
+<header class="gnx-header">
+  <div class="gnx-header-inner">
+    <a href="../index.html" class="gnx-brand" aria-label="GuideNX Recruit home">
+      <img src="../assets/GuideNX Logo-transparent.png" alt="GuideNX Logo" class="gnx-logo-img" />
+      <span class="gnx-brand-text">
+        <span class="gnx-brand-stack">
+          <span class="gnx-wordmark"><span class="g-guide">Guide</span><span class="g-nx">NX</span></span>
+          <span class="gnx-brand-tag"><span class="tg-guide">GUIDE.</span> <span class="tg-grow">GROW.</span> <span class="tg-excel">EXCEL.</span></span>
+        </span>
+        <span class="gnx-brand-rule"></span>
+        <span class="gnx-brand-sub">RECRUIT</span>
+      </span>
+    </a>
 
-  <img
-    src="../assets/GuideNX Final Logo.png"
-    alt="GuideNX Logo"
-    class="logo-img"
-  >
+    <nav class="gnx-nav" aria-label="Primary">
+      <a href="../index.html#openings">Openings</a>
+      <a href="../index.html#industries">Industries</a>
+      <a href="../index.html#services" class="is-active">Services</a>
+      <a href="../index.html#why-guidenx" class="gnx-why-pill">Why GuideNX</a>
+      <a href="../about.html">About Us</a>
+      <a href="../index.html#feedback">Feedback</a>
+    </nav>
 
-  <span class="brand-lockup">
-
-    <span class="brand-main">
-      <strong class="brand-guide">Guide</strong><strong class="brand-nx">NX</strong>
-    </span>
-
-    <span class="brand-tagline">
-      GUIDE.  GROW.  EXCEL.
-    </span>
-
-  </span>
-
-  <span class="brand-divider" aria-hidden="true"></span>
-
-  <span class="brand-vertical">
-    RECRUIT
-  </span>
-
-</a>
-      <!-- add this inside header, after your <nav> -->
-  <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
-
-  <nav>
-    <ul>
-      <li><a href="../index.html" >Home</a></li>
-      <li><a href="../about.html">About Us</a></li>
-      <li><a href="../index.html#industries">Industries</a></li>
-      <li><a href="../index.html#why-us">Why GuideNX</a></li>
-      <li><a href="../index.html#contact">Contact</a></li>
-    </ul>
-  </nav>
+    <div class="gnx-actions">
+      <a href="../index.html#drop-cv" class="gnx-btn-outline">Drop Your CV</a>
+      <a href="../index.html#contact" class="gnx-btn-gold">Hire Talent</a>
+      <button id="gnx-burger" type="button" class="gnx-burger" aria-label="Open menu" aria-expanded="false">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+    </div>
+  </div>
+  <div id="gnx-mobile-menu" class="gnx-mobile-menu">
+    <a href="../index.html#openings">Openings</a>
+    <a href="../index.html#industries">Industries</a>
+    <a href="../index.html#services">Services</a>
+    <a href="../index.html#why-guidenx">Why GuideNX</a>
+    <a href="../about.html">About Us</a>
+    <a href="../index.html#feedback">Feedback</a>
+    <a href="../index.html#drop-cv">Drop Your CV</a>
+  </div>
 </header>
-  
-
-  <!-- ✅ Add the mobile nav block right AFTER the header -->
-  <nav class="mobile-nav" aria-hidden="true">
-    <ul>
-      <li><a href="../index.html">Home</a></li>
-      <li><a href="../about.html">About Us</a></li>
-      <li><a href="../index.html#industries">Industries</a></li>
-      <li><a href="../index.html#why-us">Why GuideNX</a></li>
-      <li><a href="../index.html#contact">Contact</a></li>
-    </ul>
-  </nav>
 
 
 
@@ -231,7 +225,7 @@ content="https://recruit.guidenx.com/assets/GuideNX-Social-Banner.jpg">
 
         <!-- Back Link -->
 
-        <a href="../index.html#hiring-solutions" class="hs-back-link">
+        <a href="../index.html#services" class="hs-back-link">
 
             <i class="fas fa-arrow-left"></i>
 
@@ -634,28 +628,17 @@ Contract professionals must integrate and contribute fast. A poor fit on short e
 =========================== -->
 
 <section class="optional-addon">
-
     <div class="container">
-
         <div class="addon-box">
-
             <div class="addon-badge">
-
-                <i class="fas fa-plus-circle"></i>
-
-                <span>Role Assessments (Optional)</span>
-
+                <i class="fas fa-brain"></i>
+                <span>Psychometric Assessment Portal · Coming Soon</span>
             </div>
-
             <p>
-
-Behavioural, technical, and role-fit assessments can be incorporated where project-critical or client-facing contract roles require an additional layer of evaluation.
+                We are building a psychometric assessment portal to help you identify stronger candidates, especially for leadership roles. We will announce it here as soon as it is ready.
             </p>
-
         </div>
-
     </div>
-
 </section>
 
 
@@ -691,87 +674,58 @@ Behavioural, technical, and role-fit assessments can be incorporated where proje
      FOOTER
 ========================================================== -->
 
- <footer class="footer">
-
-    <div class="container">
-
-        <div class="footer-content">
-
-            <!-- Left -->
-            <div class="footer-brand">
-
-              <h3>
-                    <span class="footer-guide">Guide</span><span class="footer-nx">NX</span>
-                    <span class="footer-search">Recruit</span>
-                </h3>
-
-                <p>
-                    Finding the Right Talent. Not Just the Available Talent.
-                </p>
-
-              
-                       
-                <div class="footer-social">
-                      <!-- Add GuideNX LinkedIn URL once the company page is created -->
-                    <!--
-                    <a href="YOUR_GUIDENX_LINKEDIN_URL"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       aria-label="LinkedIn">
-                        <i class="fab fa-linkedin-in"></i>
-                    </a>
-                    -->
-                    
-                                  </div>
+ <footer class="gnx-footer">
+  <div class="gnx-footer-inner">
+    <div class="gnx-footer-grid">
+      <div>
+        <div class="gnx-footer-brand">
+          <img src="../assets/GuideNX Logo-transparent.png" alt="GuideNX Logo" class="gnx-logo-img" />
+          <div class="gnx-footer-lockup">
+            <div class="gnx-brand-stack">
+              <p class="gnx-footer-title"><span style="color:#3ea5cf">Guide</span><span style="color:#d4a017">NX</span></p>
+              <p class="gnx-footer-tag"><span class="tg-guide">GUIDE.</span> <span class="tg-grow">GROW.</span> <span class="tg-excel">EXCEL.</span></p>
             </div>
-
-            <!-- Center -->
-            <div class="footer-links">
-                <h4>Quick Links</h4>
-
-                <ul>
-                    <li><a href="../index.html">Home</a></li>
-                    <li><a href="../about.html">About Us</a></li>
-                    <li><a href="../index.html#industries">Industries</a></li>
-                    <li><a href="../index.html#contact">Contact</a></li>
-                </ul>
-            </div>
-
-            <!-- Right -->
-           <div class="footer-contact">
-    <h4>Contact</h4>
-
-    <ul>
-        <li>
-            <a href="mailto:hr@guidenx.com">
-                hr@guidenx.com
-            </a>
-        </li>
-
-        <li>
-           <span>Mumbai, India</span>
-            </a>
-        </li>
-    </ul>
-</div>
-
+            <span class="gnx-footer-rule"></span>
+            <span class="gnx-footer-sub">RECRUIT</span>
+          </div>
         </div>
-
-        <!-- Bottom Footer -->
-        <div class="footer-bottom">
-
-            <p>© 2026 GuideNX Recruit. All rights reserved.</p>
-
-            <div class="footer-bottom-links">
-                <a href="#">Privacy Policy</a>
-                <a href="#">Terms of Service</a>
-            </div>
-
+        <p class="gnx-footer-desc">Finding the right talent, not just the available talent. Executive leadership search and strategic talent advisory.</p>
+        <div class="gnx-footer-social">
+          <a data-social="linkedin" href="https://www.linkedin.com/company/guidenx/" target="_blank" rel="noopener noreferrer" aria-label="GuideNX on LinkedIn" class="gnx-social-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3v-11zm6.5 0h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.9h-4v-11z"/></svg></a>
+          <a data-social="instagram" href="https://www.instagram.com/guide_nx?utm_source=qr&amp;evlk=d200bGkyNXl6ZTZq" target="_blank" rel="noopener noreferrer" aria-label="GuideNX on Instagram" class="gnx-social-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
         </div>
-
+      </div>
+      <div>
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="../index.html#openings">Openings</a></li>
+          <li><a href="../index.html#industries">Industries</a></li>
+          <li><a href="../index.html#services">Services</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="../index.html#why-guidenx">Why GuideNX</a></li>
+          <li><a href="../about.html">About Us</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+          <li><a href="mailto:hr@guidenx.com">hr@guidenx.com</a></li>
+          <li>India &amp; Global</li>
+        </ul>
+      </div>
     </div>
-
+    <div class="gnx-footer-bottom">
+      <p>© 2026 GuideNX Recruit. All rights reserved.</p>
+      <div class="gnx-footer-legal">
+        <a href="../privacy-policy.html">Privacy Policy</a>
+        <a href="../terms-of-service.html">Terms of Service</a>
+      </div>
+    </div>
+  </div>
 </footer>
+<div id="gnx-toast" class="gnx-toast" role="status" aria-live="polite"><span class="material-symbols-outlined" style="color:#f0cf7a">check_circle</span><span id="gnx-toast-msg"></span></div>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/hiring-solutions-theme.js"></script>
 
   <script src="../script.js"></script>
 

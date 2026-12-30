@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage Open Positions — GuideNX Recruit</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="shortcut icon" href="favicon.ico" />
+  <meta name="theme-color" content="#072a30" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { 950: "#04161a", 900: "#072a30", 800: "#0b3b42", 700: "#0f5258", 600: "#3d5a5e" },
+            sky: { DEFAULT: "#1fb5a5", deep: "#0b7a74", soft: "#cdf3ec", mist: "#ebf8f5" },
+            gold: { DEFAULT: "#c9a24d", bright: "#f0cf7a", soft: "#f7e6b8", deep: "#8a6a1c" },
+            ink: { DEFAULT: "#10211f", mute: "#3f5250", line: "#e0e6e4" },
+            paper: "#f6f7f3"
+          },
+          fontFamily: {
+            display: ["Plus Jakarta Sans", "sans-serif"],
+            body: ["Inter", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="assets/css/admin.css" />
+
+  <!-- Supabase JS SDK + Single Shared Backend Config -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/config.js"></script>
+</head>
+
+<body class="bg-paper text-ink antialiased">
+
+  <!-- ================= LOGIN SCREEN ================= -->
+  <div id="login-screen" class="hero-bg relative min-h-screen flex items-center justify-center p-5 overflow-hidden">
+    <div class="hero-grid absolute inset-0"></div>
+    <div class="orb w-96 h-96 bg-sky -left-24 -top-24"></div>
+    <div class="orb w-80 h-80 bg-gold -right-20 bottom-0" style="animation-delay:-7s"></div>
+
+    <div class="relative z-10 w-full max-w-[440px]">
+      <div class="flex justify-center mb-7">
+        <div class="flex items-center gap-3">
+          <img src="assets/GuideNX Logo-transparent.png" alt="GuideNX Logo" class="brand-logo-img"
+            style="height:50px" />
+          <div class="flex items-center gap-3 leading-none whitespace-nowrap">
+            <div class="flex flex-col">
+              <span class="brand-wordmark" style="font-size:25px"><span class="brand-guide">Guide</span><span
+                  class="brand-nx">NX</span></span>
+              <span class="brand-tag-dark" style="font-size:8.5px">GUIDE. GROW. EXCEL.</span>
+            </div>
+            <span class="brand-rule-dark" style="height:34px"></span>
+            <span class="brand-sub-dark" style="font-size:13px">RECRUIT</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="login-card p-8 sm:p-9">
+        <div class="flex items-center justify-between gap-2 mb-6">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-[.16em] text-sky-deep">Website Roles</p>
+            <h1 class="mt-1 font-display font-extrabold text-2xl text-navy-900">Manage Open Positions</h1>
+          </div>
+          <span id="mode-pill" class="badge badge-gold">Preview</span>
+        </div>
+
+        <form id="login-form" class="space-y-4">
+          <div>
+            <label for="login-email" class="block text-xs font-semibold text-ink-mute mb-1.5">Email</label>
+            <input id="login-email" type="email" required autocomplete="email" placeholder="hr@guidenx.com"
+              value="hr@guidenx.com"
+              class="w-full rounded-xl border-ink-line bg-paper px-3.5 py-2.5 text-sm focus:border-sky focus:ring-sky" />
+          </div>
+          <div>
+            <label for="login-password" class="block text-xs font-semibold text-ink-mute mb-1.5">Password</label>
+            <input id="login-password" type="password" autocomplete="current-password" placeholder="Enter password"
+              class="w-full rounded-xl border-ink-line bg-paper px-3.5 py-2.5 text-sm focus:border-sky focus:ring-sky" />
+          </div>
+
+          <p id="login-error"
+            class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5">
+          </p>
+
+          <button id="login-submit" type="submit"
+            class="btn-gold w-full py-3 rounded-xl text-sm flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-[18px]">lock_open</span>
+            <span>Sign In</span>
+          </button>
+
+          <button id="demo-enter-btn" type="button"
+            class="btn-outline w-full py-2.5 rounded-xl text-sm flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-[18px] text-sky-deep">preview</span>
+            <span>Open Preview (No Password)</span>
+          </button>
+        </form>
+
+        <p id="login-mode-note" class="mt-5 pt-4 border-t border-ink-line text-xs text-ink-mute leading-5">
+          Preview mode uses local sample roles. Paste your Supabase URL &amp; anon key in <code
+            class="px-1 py-0.5 rounded bg-paper border border-ink-line">assets/js/config.js</code> to save directly to
+          the live website.
+        </p>
+      </div>
+
+      <p class="mt-6 text-center text-xs text-[#9fbdbb]">
+        <a href="index.html#openings" class="hover:text-gold-bright transition-colors inline-flex items-center gap-1">
+          <span class="material-symbols-outlined text-[14px]">arrow_back</span> Back to Open Positions
+        </a>
+      </p>
+    </div>
+  </div>
+
+  <!-- ================= SIMPLE OPEN POSITIONS MANAGER ================= -->
+  <div id="admin-app" class="hidden min-h-screen flex flex-col">
+    <header class="bg-navy-900 text-white sticky top-0 z-40 border-b border-white/10">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
+        <a href="index.html#openings" class="flex items-center gap-3 shrink-0" aria-label="GuideNX Recruit">
+          <img src="assets/GuideNX Logo-transparent.png" alt="GuideNX Logo" class="brand-logo-img"
+            style="height:40px" />
+          <div class="flex items-center gap-2.5 leading-none whitespace-nowrap">
+            <div class="flex flex-col">
+              <span class="brand-wordmark" style="font-size:20px"><span class="brand-guide">Guide</span><span
+                  class="brand-nx">NX</span></span>
+              <span class="brand-tag-dark" style="font-size:7.5px">GUIDE. GROW. EXCEL.</span>
+            </div>
+            <span class="brand-rule-dark" style="height:26px"></span>
+            <span class="brand-sub-dark" style="font-size:11px">ADMIN</span>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <span id="conn-badge" class="hidden sm:inline-flex badge badge-gold">Preview</span>
+          <a href="index.html#openings" target="_blank" rel="noopener"
+            class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-[#cde2df] hover:text-white bg-white/10 hover:bg-white/15 transition-colors">
+            <span class="material-symbols-outlined text-[16px]">open_in_new</span> View Live Page
+          </a>
+          <button id="signout-btn" type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-[#ffd1d1] hover:text-white bg-red-500/15 hover:bg-red-500/30 transition-colors">
+            <span class="material-symbols-outlined text-[16px]">logout</span> Sign Out
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10">
+      <!-- Clean 2-Tab Switcher: Open Positions | Submitted Resumes -->
+      <div class="inline-flex p-1 rounded-2xl bg-white border border-ink-line shadow-sm mb-6" role="tablist" aria-label="Admin sections">
+        <button type="button" role="tab" aria-selected="true" data-admin-tab="jobs" class="tab-btn active inline-flex items-center gap-2">
+          <span class="material-symbols-outlined text-[18px]">work</span>
+          <span>Open Positions</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-admin-tab="resumes" class="tab-btn inline-flex items-center gap-2">
+          <span class="material-symbols-outlined text-[18px]">description</span>
+          <span>Submitted Resumes</span>
+          <span id="resumes-tab-count" class="px-1.5 py-0.5 rounded-full bg-gold-bright text-[#2a1d00] text-[10.5px] font-bold tnum leading-none">0</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: OPEN POSITIONS (DB #1) -->
+      <div id="tab-jobs">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[.16em] text-sky-deep">Website Open Positions · DB #1</p>
+            <h1 class="mt-1 font-display font-extrabold text-3xl text-navy-900">Upload, Edit or Remove Roles</h1>
+            <p class="mt-1.5 text-sm text-ink-mute">Any position saved here shows immediately on the website.</p>
+          </div>
+          <button id="new-job-btn" type="button"
+            class="btn-gold px-5 py-3 rounded-xl text-sm inline-flex items-center justify-center gap-2 shrink-0">
+            <span class="material-symbols-outlined text-[19px]">add</span>
+            <span>Add Open Position</span>
+          </button>
+        </div>
+
+        <div class="panel p-4 mb-6 flex flex-col md:flex-row md:items-center gap-3">
+          <div class="relative flex-1">
+            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-ink-mute text-[19px]">search</span>
+            <input id="job-search" type="search" placeholder="Search role title, reference, or city..."
+              class="w-full pl-10 pr-3 py-2.5 rounded-xl border-ink-line bg-paper text-sm focus:border-sky focus:ring-sky" />
+          </div>
+          <select id="job-sector-filter"
+            class="rounded-xl border-ink-line bg-paper text-sm py-2.5 px-3 focus:border-sky focus:ring-sky"></select>
+          <div class="flex items-center gap-2 text-xs font-bold text-navy-900 px-2 whitespace-nowrap">
+            <span id="live-count" class="badge badge-open tnum">0 live</span>
+          </div>
+        </div>
+
+        <div id="jobs-list" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+
+      <!-- TAB 2: SUBMITTED RESUMES (DB #2) -->
+      <div id="tab-resumes" class="hidden">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[.16em] text-sky-deep">Applications &amp; CV Drops · DB #2</p>
+            <h1 class="mt-1 font-display font-extrabold text-3xl text-navy-900">Submitted Resumes</h1>
+            <p class="mt-1.5 text-sm text-ink-mute">Private submissions from Apply Now and Drop Your CV. Download links expire automatically in 5 minutes.</p>
+          </div>
+          <button id="refresh-resumes-btn" type="button" class="btn-outline px-4 py-2.5 rounded-xl text-sm inline-flex items-center justify-center gap-2 shrink-0">
+            <span class="material-symbols-outlined text-[18px]">refresh</span>
+            <span>Refresh</span>
+          </button>
+        </div>
+
+        <div class="panel p-4 mb-6 flex flex-col md:flex-row md:items-center gap-3">
+          <div class="relative flex-1">
+            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-ink-mute text-[19px]">search</span>
+            <input id="resume-search" type="search" placeholder="Search candidate name, email, role, or ref..."
+              class="w-full pl-10 pr-3 py-2.5 rounded-xl border-ink-line bg-paper text-sm focus:border-sky focus:ring-sky" />
+          </div>
+          <select id="resume-source-filter" class="rounded-xl border-ink-line bg-paper text-sm py-2.5 px-3 focus:border-sky focus:ring-sky">
+            <option value="">All submissions</option>
+            <option value="job_application">Apply Now (Job-specific)</option>
+            <option value="talent_pool">Drop Your CV (Talent Pool)</option>
+          </select>
+        </div>
+
+        <div id="resumes-container" class="panel overflow-hidden"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ================= ADD / EDIT POSITION MODAL ================= -->
+  <div id="modal-wrap" class="modal-wrap" aria-hidden="true">
+    <div id="modal-backdrop" class="overlay" style="z-index:0"></div>
+    <div class="modal-card relative z-10">
+      <div
+        class="px-6 py-4 border-b border-ink-line bg-navy-900 text-white rounded-t-[22px] flex items-center justify-between">
+        <h2 id="modal-title" class="font-display font-bold text-lg">Add Open Position</h2>
+        <button id="modal-close" type="button" class="p-1.5 rounded-lg text-white/75 hover:text-white hover:bg-white/10"
+          aria-label="Close modal">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div id="modal-body" class="p-6"></div>
+    </div>
+  </div>
+
+  <!-- ================= TOAST ================= -->
+  <div id="toast"
+    class="toast px-5 py-3 rounded-xl bg-navy-900 text-white shadow-2xl border border-white/15 flex items-center gap-2.5"
+    role="status" aria-live="polite">
+    <span class="material-symbols-outlined text-gold-bright text-[20px]">check_circle</span>
+    <span id="toast-msg" class="text-sm font-medium"></span>
+  </div>
+
+  <script src="assets/js/admin.js"></script>
+</body>
+
+</html>
