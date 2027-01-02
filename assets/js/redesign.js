@@ -804,7 +804,9 @@
     ['Is my CV kept confidential when I submit to GuideNX?', 'Yes. Your profile is confidential by default and is never shared with any client organisation without your explicit prior consent.'],
     ['Which geographies and industries do you cover?', 'We run mandates across all major Indian industrial and tech hubs, as well as global leadership searches across 16 specialised industry verticals.'],
     ['Do you offer psychometric assessments?', 'We are building a psychometric assessment portal to help you identify stronger candidates, especially for leadership roles. Contact us and we will let you know as soon as it launches.'],
-    ['How do we initiate a hiring mandate?', 'Submit your requirement through the contact form or email hr@guidenx.com. A practice lead will connect within 24 business hours to scope the role.']
+    ['How do we initiate a hiring mandate?', 'Submit your requirement through the contact form or email hr@guidenx.com. A practice lead will connect within 24 business hours to scope the role.'],
+    ['How can I find job listings near me?', 'Use the location filter in our current openings.'],
+    ['How is GuideNX Recruit different from job search sites and job searching websites?', 'We are a recruitment firm. Sector specialists review your profile and match you on fit, not just keywords.']
   ];
   $('#faq-accordion').innerHTML = faqs.map((f, i) => `
     <div class="rounded-2xl border ${i === 0 ? 'border-sky bg-sky-mist/50' : 'border-ink-line bg-paper'} overflow-hidden transition-colors duration-300">
